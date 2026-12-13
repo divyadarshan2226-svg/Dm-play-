@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Play - Demo Admin</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#121b2c;border-bottom:1px solid #26334a}
+h2{margin:0;color:#62a5ff}
+small{color:#9baac2}
+main{padding:18px;max-width:700px;margin:auto}
+.card{background:#151f32;padding:20px;border-radius:14px;margin:15px 0}
+.balance{font-size:32px;color:#42d6a0;margin:12px 0}
+button{padding:12px;border:0;border-radius:8px;background:#2878e5;color:white;font-weight:bold;margin:5px;cursor:pointer}
+.green{background:#159b68}
+.red{background:#d83d50}
+.violet{background:#7845d5}
+input{padding:12px;border-radius:8px;border:1px solid #35445e;background:#0b1322;color:white;width:100%}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat .card{margin:0}
+</style>
+</head>
+<body>
+<header>
+<h2>DM PLAY</h2>
+<small>Colour Trading Demo Admin Panel</small>
+</header>
+<main>
+<div class="card">
+<small>VIRTUAL WALLET BALANCE</small>
+<div class="balance" id="balance">10,000 Coins</div>
+<button onclick="addCoins()">+ Add Demo Coins</button>
+</div>
+
+<div class="stat">
+<div class="card">
+<h3 id="users">3</h3>
+<small>Demo Users</small>
+</div>
+<div class="card">
+<h3>0</h3>
+<small>Real Deposits</small>
+</div>
+</div>
+
+<div class="card">
+<h3>Demo Result Simulator</h3>
+<p id="result">Waiting for result</p>
+<button class="green" onclick="setResult('GREEN')">GREEN</button>
+<button class="red" onclick="setResult('RED')">RED</button>
+<button class="violet" onclick="setResult('VIOLET')">VIOLET</button>
+</div>
+
+<div class="card">
+<h3>Demo User Management</h3>
+<input id="username" placeholder="Enter demo username">
+<button onclick="addUser()">Add User</button>
+<p id="userlist">Demo User 01<br>Demo User 02<br>Demo User 03</p>
+</div>
+
+<div class="card">
+<h3>Recent Activity</h3>
+<p id="activity">Demo panel created successfully.</p>
+</div>
+<p style="text-align:center;color:#8292aa;font-size:12px">
+DM PLAY | Practice Only | No Real Money
+</p>
+</main>
+
+<script>
+let balance=10000;
+function addCoins(){
+balance+=1000;
+document.getElementById('balance').innerText=
+balance.toLocaleString()+' Coins';
+document.getElementById('activity').innerText=
+'Added 1000 virtual coins.';
+}
+function setResult(value){
+document.getElementById('result').innerText=
+'Demo Result: '+value;
+document.getElementById('activity').innerText=
+'Simulated result: '+value;
+}
+function addUser(){
+let name=document.getElementById('username').value.trim();
+if(!name)return;
+let list=document.getElementById('userlist');
+list.innerHTML+= '<br>'+name;
+let count=Number(document.getElementById('users').innerText)+1;
+document.getElementById('users').innerText=count;
+document.getElementById('username').value='';
+}
+</script>
+</body>
+</html>
